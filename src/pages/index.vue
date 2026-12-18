@@ -292,6 +292,16 @@ const linkMonitor = (s: MonitorScreen) => {
                     class="transition-transform duration-200 hover:scale-110"
                   />
                 </a>
+                <a href="https://forum.makecode.com/u/astro/summary" target="_blank">
+                  <img
+                    src="/88x31/astro.png"
+                    srcset="/88x31/astro.png 1x, /88x31/astro@2x.png 2x"
+                    width="88"
+                    height="31"
+                    alt="astro 88x31 button"
+                    class="transition-transform duration-200 hover:scale-110"
+                  />
+                </a>
               </div>
               <p class="mb-2 text-lg leading-8 text-white/82">
                 if you want to add mine, see below!
