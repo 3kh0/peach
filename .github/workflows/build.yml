@@ -13,14 +13,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.22.0
-        with:
-          node-version: "24"
-          cache: true
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
 
-      - name: Check
-        run: vp check
+      - name: Install
+        run: bun install --frozen-lockfile
 
       - name: Build
-        run: vp build
+        run: bun run build

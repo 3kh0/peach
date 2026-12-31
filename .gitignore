@@ -1,4 +1,4 @@
-# Vite SSR build used for prerendering (removed after `vp build`)
+# Vite SSR build used for prerendering (removed after `vite build`)
 .ssr
 
 # Node dependencies

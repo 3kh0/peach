@@ -4,8 +4,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import vue from "@vitejs/plugin-vue";
 import Icons from "unplugin-icons/vite";
-import { defineConfig, lazyPlugins, type Plugin } from "vite-plus";
-import { agentInstructionsMd, jsonLdScript, llmsTxt, sitemapXml } from "./shared/site";
+import { defineConfig, type Plugin } from "vite";
+import { agentInstructionsMd, jsonLdScript, llmsTxt, sitemapXml } from "./shared/site.ts";
 
 const OUT_DIR = "dist";
 const SSR_OUT_DIR = ".ssr";
@@ -63,17 +63,7 @@ async function prerender() {
 }
 
 export default defineConfig({
-  staged: {
-    "*": "vp check --fix",
-  },
-  fmt: {
-    ignorePatterns: ["public/game/scene.json"],
-  },
-  lint: {
-    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
-    rules: { "vite-plus/prefer-vite-plus-imports": "error" },
-  },
-  plugins: lazyPlugins(() => [vue(), tailwindcss(), Icons({ compiler: "vue3", scale: 1 }), site()]),
+  plugins: [vue(), tailwindcss(), Icons({ compiler: "vue3", scale: 1 }), site()],
   // `bun run dev:functions` serves functions/ on 8788 for the API routes.
   server: {
     proxy: { "/api": "http://localhost:8788" },
